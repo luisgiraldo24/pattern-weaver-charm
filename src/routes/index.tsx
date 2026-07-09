@@ -22,11 +22,11 @@ export const Route = createFileRoute("/")({
         content:
           "LogiLab estima la carga térmica de un recinto y recomienda la capacidad de aire acondicionado, explicando cada paso con la mascota Logi.",
       },
-      { property: "og:title", content: "LogiLab — Termodinámica aplicada al confort" },
+      { property: "og:title", content: "LogiLab — Calcula tu aire acondicionado con termodinámica" },
       {
         property: "og:description",
         content:
-          "Dimensiona tu aire acondicionado calculando la carga térmica paso a paso con explicaciones físicas.",
+          "LogiLab estima la carga térmica de un recinto y recomienda la capacidad de aire acondicionado, explicando cada paso con la mascota Logi.",
       },
     ],
   }),

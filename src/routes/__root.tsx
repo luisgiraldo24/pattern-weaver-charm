@@ -77,22 +77,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "LogiLab — Termodinámica Interactiva" },
+      { title: "LogiLab — Calcula tu aire acondicionado con termodinámica" },
       {
         name: "description",
         content:
-          "Aprende termodinámica paso a paso con Logi y dimensiona sistemas de aire acondicionado calculando la carga térmica de cualquier recinto.",
+          "LogiLab estima la carga térmica de un recinto y recomienda la capacidad de aire acondicionado, explicando cada paso con la mascota Logi.",
       },
       { name: "author", content: "LogiLab" },
       { name: "theme-color", content: "#1E1E2E" },
-      { property: "og:title", content: "LogiLab — Termodinámica Interactiva" },
+      { property: "og:title", content: "LogiLab — Calcula tu aire acondicionado con termodinámica" },
       {
         property: "og:description",
         content:
-          "Aprende termodinámica paso a paso con Logi y dimensiona equipos de aire acondicionado con explicaciones físicas.",
+          "LogiLab estima la carga térmica de un recinto y recomienda la capacidad de aire acondicionado, explicando cada paso con la mascota Logi.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "LogiLab — Calcula tu aire acondicionado con termodinámica" },
+      { name: "twitter:description", content: "LogiLab estima la carga térmica de un recinto y recomienda la capacidad de aire acondicionado, explicando cada paso con la mascota Logi." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cf1c8485-6793-4dc8-8895-da584923610b/id-preview-921d467f--f7de147d-ead7-4742-b6b9-e236b1db97d6.lovable.app-1783574516288.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/cf1c8485-6793-4dc8-8895-da584923610b/id-preview-921d467f--f7de147d-ead7-4742-b6b9-e236b1db97d6.lovable.app-1783574516288.png" },
     ],
     links: [
       {
