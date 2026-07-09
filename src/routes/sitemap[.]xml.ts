@@ -15,14 +15,6 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/calculadora", changefreq: "monthly", priority: "0.9" },
-          { path: "/progreso", changefreq: "monthly", priority: "0.6" },
-          { path: "/ajustes", changefreq: "yearly", priority: "0.4" },
-          { path: "/modulo/primera-ley", changefreq: "monthly", priority: "0.7" },
-          { path: "/modulo/segunda-ley", changefreq: "monthly", priority: "0.7" },
-          { path: "/modulo/gibbs", changefreq: "monthly", priority: "0.7" },
-          { path: "/modulo/ciclos", changefreq: "monthly", priority: "0.7" },
-          { path: "/modulo/ley-hess", changefreq: "monthly", priority: "0.7" },
         ];
 
         const urls = entries.map((e) =>
