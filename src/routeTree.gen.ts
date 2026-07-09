@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProgresoRouteImport } from './routes/progreso'
 import { Route as CalculadoraRouteImport } from './routes/calculadora'
+import { Route as AjustesRouteImport } from './routes/ajustes'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ModuloSlugRouteImport } from './routes/modulo.$slug'
 
@@ -22,6 +23,11 @@ const ProgresoRoute = ProgresoRouteImport.update({
 const CalculadoraRoute = CalculadoraRouteImport.update({
   id: '/calculadora',
   path: '/calculadora',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AjustesRoute = AjustesRouteImport.update({
+  id: '/ajustes',
+  path: '/ajustes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -37,12 +43,14 @@ const ModuloSlugRoute = ModuloSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
   '/calculadora': typeof CalculadoraRoute
   '/progreso': typeof ProgresoRoute
   '/modulo/$slug': typeof ModuloSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
   '/calculadora': typeof CalculadoraRoute
   '/progreso': typeof ProgresoRoute
   '/modulo/$slug': typeof ModuloSlugRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ajustes': typeof AjustesRoute
   '/calculadora': typeof CalculadoraRoute
   '/progreso': typeof ProgresoRoute
   '/modulo/$slug': typeof ModuloSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calculadora' | '/progreso' | '/modulo/$slug'
+  fullPaths: '/' | '/ajustes' | '/calculadora' | '/progreso' | '/modulo/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calculadora' | '/progreso' | '/modulo/$slug'
-  id: '__root__' | '/' | '/calculadora' | '/progreso' | '/modulo/$slug'
+  to: '/' | '/ajustes' | '/calculadora' | '/progreso' | '/modulo/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/ajustes'
+    | '/calculadora'
+    | '/progreso'
+    | '/modulo/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AjustesRoute: typeof AjustesRoute
   CalculadoraRoute: typeof CalculadoraRoute
   ProgresoRoute: typeof ProgresoRoute
   ModuloSlugRoute: typeof ModuloSlugRoute
@@ -85,6 +101,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalculadoraRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ajustes': {
+      id: '/ajustes'
+      path: '/ajustes'
+      fullPath: '/ajustes'
+      preLoaderRoute: typeof AjustesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AjustesRoute: AjustesRoute,
   CalculadoraRoute: CalculadoraRoute,
   ProgresoRoute: ProgresoRoute,
   ModuloSlugRoute: ModuloSlugRoute,
