@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProgresoRouteImport } from './routes/progreso'
 import { Route as CalculadoraRouteImport } from './routes/calculadora'
 import { Route as AjustesRouteImport } from './routes/ajustes'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ModuloSlugRouteImport } from './routes/modulo.$slug'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgresoRoute = ProgresoRouteImport.update({
   id: '/progreso',
   path: '/progreso',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/ajustes': typeof AjustesRoute
   '/calculadora': typeof CalculadoraRoute
   '/progreso': typeof ProgresoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/modulo/$slug': typeof ModuloSlugRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/ajustes': typeof AjustesRoute
   '/calculadora': typeof CalculadoraRoute
   '/progreso': typeof ProgresoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/modulo/$slug': typeof ModuloSlugRoute
 }
 export interface FileRoutesById {
@@ -61,19 +69,33 @@ export interface FileRoutesById {
   '/ajustes': typeof AjustesRoute
   '/calculadora': typeof CalculadoraRoute
   '/progreso': typeof ProgresoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/modulo/$slug': typeof ModuloSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ajustes' | '/calculadora' | '/progreso' | '/modulo/$slug'
+  fullPaths:
+    | '/'
+    | '/ajustes'
+    | '/calculadora'
+    | '/progreso'
+    | '/sitemap.xml'
+    | '/modulo/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ajustes' | '/calculadora' | '/progreso' | '/modulo/$slug'
+  to:
+    | '/'
+    | '/ajustes'
+    | '/calculadora'
+    | '/progreso'
+    | '/sitemap.xml'
+    | '/modulo/$slug'
   id:
     | '__root__'
     | '/'
     | '/ajustes'
     | '/calculadora'
     | '/progreso'
+    | '/sitemap.xml'
     | '/modulo/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -82,11 +104,19 @@ export interface RootRouteChildren {
   AjustesRoute: typeof AjustesRoute
   CalculadoraRoute: typeof CalculadoraRoute
   ProgresoRoute: typeof ProgresoRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ModuloSlugRoute: typeof ModuloSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/progreso': {
       id: '/progreso'
       path: '/progreso'
@@ -130,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   AjustesRoute: AjustesRoute,
   CalculadoraRoute: CalculadoraRoute,
   ProgresoRoute: ProgresoRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ModuloSlugRoute: ModuloSlugRoute,
 }
 export const routeTree = rootRouteImport
